@@ -1,0 +1,7 @@
+{
+  "name": "Invalid Workflow",
+  "description": "This workflow is intentionally missing required fields",
+  "meta": {
+    "broken": true
+  }
+}

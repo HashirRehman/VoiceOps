@@ -1,0 +1,74 @@
+{
+  "name": "Multi Branch",
+  "nodes": [
+    {
+      "id": "node-webhook",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [100, 300],
+      "parameters": {
+        "path": "branch-webhook",
+        "responseMode": "onReceived",
+        "options": {}
+      }
+    },
+    {
+      "id": "node-if",
+      "name": "IF",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [350, 300],
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.body.test }}",
+              "value2": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-slack",
+      "name": "Branch A - Send Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2,
+      "position": [600, 150],
+      "parameters": {
+        "operation": "message",
+        "channel": "#general",
+        "text": "Branch A triggered"
+      }
+    },
+    {
+      "id": "node-drive",
+      "name": "Branch B - Save to Drive",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 2,
+      "position": [600, 450],
+      "parameters": {
+        "operation": "upload",
+        "name": "branch-b-output",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [{ "node": "IF", "type": "main", "index": 0 }]
+      ]
+    },
+    "IF": {
+      "main": [
+        [{ "node": "Branch A - Send Slack", "type": "main", "index": 0 }],
+        [{ "node": "Branch B - Save to Drive", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
